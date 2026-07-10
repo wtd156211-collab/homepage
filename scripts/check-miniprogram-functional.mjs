@@ -126,7 +126,19 @@ assert(contactJs.includes("trackEvent(\"submit_message\""), "contact form should
 assert(contactWxml.includes("仅用于岗位沟通") || contactWxml.includes("privacy-note"), "contact page should show privacy notice");
 
 const projectDetailJs = fs.readFileSync(path.join(root, "wechat-miniprogram/pages/project-detail/project-detail.js"), "utf8");
+const projectDetailWxml = fs.readFileSync(path.join(root, "wechat-miniprogram/pages/project-detail/project-detail.wxml"), "utf8");
 assert(projectDetailJs.includes("trackEvent(\"view_project_detail\""), "project detail page should track real detail views");
+assert(projectDetailJs.includes("onShareAppMessage"), "project detail page should implement native sharing");
+assert(projectDetailJs.includes("trackEvent(\"share_project\""), "project detail page should track project sharing");
+assert(projectDetailWxml.includes('open-type="share"'), "project detail page should expose a native share button");
+assert(projectDetailWxml.includes('wx:if="{{project.demoUrl}}"'), "project detail page should hide unavailable demos");
+
+const sharePosterJs = fs.readFileSync(path.join(root, "wechat-miniprogram/pages/share-poster/share-poster.js"), "utf8");
+assert(sharePosterJs.includes("../../utils/analytics"), "share poster should use the analytics utility");
+assert(sharePosterJs.includes("trackEvent(\"view_share_poster\""), "share poster should track poster views");
+assert(sharePosterJs.includes("trackEvent(\"copy_share_contact\""), "share poster should track contact copies");
+assert(sharePosterJs.includes("trackEvent(\"save_share_poster\""), "share poster should track successful saves");
+assert(sharePosterJs.includes("trackEvent(\"share_resume\""), "share poster should track native resume sharing");
 
 const projectConfig = JSON.parse(fs.readFileSync(path.join(root, "wechat-miniprogram/project.config.json"), "utf8"));
 assert(projectConfig.cloudfunctionRoot === "cloudfunctions/", "project should use cloudfunctionRoot");
