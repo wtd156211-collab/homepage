@@ -123,6 +123,7 @@ assert(contactWxml.includes("CONTACT_QR_IMAGE") || contactJs.includes("CONTACT_Q
 assert(contactJs.includes("isValidContact"), "contact form should validate contact format");
 assert(contactJs.includes("trackEvent(\"view_contact\""), "contact page should track contact page views");
 assert(contactJs.includes("trackEvent(\"submit_message\""), "contact form should track successful message submissions");
+assert(!contactJs.includes("to: this.data.contactEmail"), "contact form should not control the email recipient");
 assert(contactWxml.includes("仅用于岗位沟通") || contactWxml.includes("privacy-note"), "contact page should show privacy notice");
 
 const projectDetailJs = fs.readFileSync(path.join(root, "wechat-miniprogram/pages/project-detail/project-detail.js"), "utf8");
@@ -151,6 +152,11 @@ assert(cloudFnText.includes("contact_messages"), "cloud function should write co
 assert(cloudFnText.includes("emailSent"), "cloud function should persist email sent status");
 assert(cloudFnText.includes("emailError"), "cloud function should persist email error");
 assert(cloudFnText.includes("lastSubmissions"), "cloud function should rate limit recent submissions");
+assert(!cloudFnText.includes("event.to"), "contact cloud function should not accept a client-controlled recipient");
+assert(
+  cloudFnText.includes('process.env.CONTACT_EMAIL || "2501472999@qq.com"'),
+  "contact cloud function should use the configured fixed recipient"
+);
 const trackEventCloudFn = path.join(root, "wechat-miniprogram/cloudfunctions/trackEvent/index.js");
 assert(fs.existsSync(trackEventCloudFn), "trackEvent cloud function should exist");
 const trackEventCloudFnText = fs.readFileSync(trackEventCloudFn, "utf8");
