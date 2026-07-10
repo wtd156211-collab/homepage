@@ -1,4 +1,5 @@
 <view class="detail-page">
+  <block wx:if="{{projectFound}}">
   <view class="hero-img">
     <image src="{{project.hero}}" mode="aspectFill" />
   </view>
@@ -84,5 +85,12 @@
     <view class="comment-btn" bindtap="discussProject">
       <text>沟通项目</text>
     </view>
+  </view>
+  </block>
+
+  <view wx:else class="missing-project-state">
+    <text class="missing-project-title">项目不存在</text>
+    <text class="missing-project-copy">这个项目链接可能已经失效，请返回项目列表重新选择。</text>
+    <button class="missing-project-action" bindtap="backToWorks">返回项目列表</button>
   </view>
 </view>

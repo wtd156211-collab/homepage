@@ -12,6 +12,7 @@ function assert(condition, message) {
 
 const search = require(path.join(root, "wechat-miniprogram/utils/search.js"));
 const analytics = require(path.join(root, "wechat-miniprogram/utils/analytics.js"));
+const projectData = require(path.join(root, "wechat-miniprogram/data/projects.js"));
 
 const trackedEvents = [];
 const analyticsStorage = new Map();
@@ -133,6 +134,20 @@ assert(projectDetailJs.includes("onShareAppMessage"), "project detail page shoul
 assert(projectDetailJs.includes("trackEvent(\"share_project\""), "project detail page should track project sharing");
 assert(projectDetailWxml.includes('open-type="share"'), "project detail page should expose a native share button");
 assert(projectDetailWxml.includes('wx:if="{{project.demoUrl}}"'), "project detail page should hide unavailable demos");
+assert(typeof projectData.findProjectById === "function", "project data should expose strict project lookup");
+if (typeof projectData.findProjectById === "function") {
+  assert(projectData.findProjectById("yunlan").id === "yunlan", "strict project lookup should return valid projects");
+  assert(projectData.findProjectById("missing") === null, "strict project lookup should return null for unknown ids");
+}
+assert(projectDetailJs.includes("findProjectById"), "project detail should use strict project lookup");
+assert(projectDetailJs.includes("projectFound"), "project detail should expose missing-project state");
+assert(projectDetailWxml.includes("项目不存在"), "project detail should render a missing-project message");
+
+const sourceDetailJs = fs.readFileSync(path.join(root, "wechat-miniprogram/pages/source-detail/source-detail.js"), "utf8");
+const sourceDetailWxml = fs.readFileSync(path.join(root, "wechat-miniprogram/pages/source-detail/source-detail.wxml"), "utf8");
+assert(sourceDetailJs.includes("findProjectById"), "source detail should use strict project lookup");
+assert(sourceDetailJs.includes("projectFound"), "source detail should expose missing-project state");
+assert(sourceDetailWxml.includes("项目不存在"), "source detail should render a missing-project message");
 
 const sharePosterJs = fs.readFileSync(path.join(root, "wechat-miniprogram/pages/share-poster/share-poster.js"), "utf8");
 assert(sharePosterJs.includes("../../utils/analytics"), "share poster should use the analytics utility");

@@ -1,0 +1,112 @@
+.source-page {
+  padding-top: 34rpx;
+}
+
+.source-missing-state {
+  min-height: 68vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.source-missing-title {
+  color: #111111;
+  font-size: 40rpx;
+  font-weight: 900;
+}
+
+.source-missing-copy {
+  max-width: 540rpx;
+  margin-top: 18rpx;
+  color: #606975;
+  font-size: 25rpx;
+  line-height: 40rpx;
+}
+
+.source-missing-action {
+  height: 80rpx;
+  margin: 38rpx 0 0;
+  padding: 0 40rpx;
+  border: 0;
+  border-radius: 8rpx;
+  background: #111111;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: 900;
+  line-height: 80rpx;
+}
+
+.source-missing-action::after {
+  border: 0;
+}
+
+.source-head {
+  margin-bottom: 28rpx;
+}
+
+.source-card {
+  margin-bottom: 22rpx;
+  padding: 30rpx;
+  border-radius: 28rpx;
+}
+
+.source-label {
+  display: block;
+  color: #111111;
+  font-size: 28rpx;
+  line-height: 1.35;
+  font-weight: 900;
+}
+
+.source-url {
+  display: block;
+  margin-top: 16rpx;
+  color: #606975;
+  font-size: 24rpx;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.source-action {
+  height: 78rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24rpx;
+  border-radius: 999rpx;
+  color: #FFFFFF;
+  background: #111111;
+  font-size: 25rpx;
+  font-weight: 900;
+}
+
+.module-row {
+  display: grid;
+  grid-template-columns: 58rpx 1fr;
+  gap: 18rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #EDEDED;
+  color: #111111;
+  font-size: 25rpx;
+  line-height: 1.45;
+  font-weight: 800;
+}
+
+.module-row:last-child {
+  border-bottom: 0;
+}
+
+.module-row text:first-child {
+  color: #606975;
+  font-weight: 900;
+}
+
+.source-note {
+  padding: 28rpx;
+  color: #606975;
+  font-size: 24rpx;
+  line-height: 1.55;
+  font-weight: 700;
+}

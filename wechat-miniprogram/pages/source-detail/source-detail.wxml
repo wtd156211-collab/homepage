@@ -1,0 +1,32 @@
+<view class="pf-page source-page">
+  <block wx:if="{{projectFound}}">
+  <view class="source-head">
+    <text class="pf-title">项目源码</text>
+    <text class="pf-subtitle">{{project.title}}</text>
+  </view>
+
+  <view class="source-card pf-card">
+    <text class="source-label">仓库地址</text>
+    <text class="source-url">{{project.sourceUrl}}</text>
+    <view class="source-action" bindtap="copyRepo">复制 Git 链接</view>
+  </view>
+
+  <view class="source-card pf-card">
+    <text class="source-label">源码目录建议</text>
+    <view wx:for="{{project.sourceModules}}" wx:key="*this" class="module-row">
+      <text>0{{index + 1}}</text>
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <view class="source-note pf-card">
+    <text>后续如果源码仓库确定公开，可以把真实 GitHub / Gitee 链接填入 data/projects.js 的 sourceUrl。若要在小程序内直接打开网页，需要配置 web-view 业务域名。</text>
+  </view>
+  </block>
+
+  <view wx:else class="source-missing-state">
+    <text class="source-missing-title">项目不存在</text>
+    <text class="source-missing-copy">当前源码链接没有对应项目，请返回项目列表重新选择。</text>
+    <button class="source-missing-action" bindtap="backToWorks">返回项目列表</button>
+  </view>
+</view>
