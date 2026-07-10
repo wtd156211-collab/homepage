@@ -105,6 +105,10 @@ assert(worksJs.includes("filterCounts"), "works page should calculate filter cou
 assert(worksJs.includes("trackEvent(\"view_works\""), "works page should track works views");
 assert(worksJs.includes("trackEvent(\"search_project\""), "works page should track project searches");
 assert(worksJs.includes("trackEvent(\"tap_project_card\""), "works page should track project card taps");
+assert(worksJs.includes("SEARCH_TRACK_DELAY = 500"), "works page should debounce keyword analytics for 500ms");
+assert(worksJs.includes("clearTimeout(this.searchTrackTimer)"), "works page should replace pending keyword analytics");
+assert(worksJs.includes("this.searchTrackTimer = setTimeout"), "works page should schedule keyword analytics");
+assert(worksJs.includes("onUnload()"), "works page should clean up its keyword analytics timer");
 assert(worksWxml.includes("技术报告") || worksWxml.includes("问题"), "works page should present projects as technical reports");
 assert(worksWxml.includes("清空"), "works page should provide a clear-search control");
 
