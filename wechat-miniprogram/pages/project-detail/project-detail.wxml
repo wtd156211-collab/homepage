@@ -1,0 +1,96 @@
+<view class="detail-page">
+  <block wx:if="{{projectFound}}">
+  <view class="hero-img">
+    <image src="{{project.hero}}" mode="aspectFill" />
+  </view>
+
+  <view class="title-card">
+    <text class="detail-title-main">{{project.title}}</text>
+    <text class="detail-summary">{{project.summary}}</text>
+    <view class="detail-tags">
+      <text wx:for="{{project.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="detail-section">
+    <view class="section-title-line"></view>
+    <text class="detail-section-title">项目背景</text>
+    <text class="detail-copy">{{project.background}}</text>
+  </view>
+
+  <view class="detail-section">
+    <view class="section-title-line"></view>
+    <text class="detail-section-title">核心功能</text>
+    <view class="function-grid">
+      <view wx:for="{{project.functions}}" wx:key="title" class="function-card">
+        <text class="function-symbol">✓</text>
+        <text class="function-title">{{item.title}}</text>
+        <text class="function-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="responsibility-card">
+    <text class="responsibility-title">我的职责</text>
+    <view wx:for="{{project.responsibilities}}" wx:key="*this" class="responsibility-row">
+      <text class="check">✓</text>
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <view class="notice-card challenge">
+    <text class="notice-title">技术挑战</text>
+    <text class="notice-copy">{{project.challenge}}</text>
+  </view>
+
+  <view class="notice-card solution">
+    <text class="notice-title">解决方案</text>
+    <text class="notice-copy">{{project.solution}}</text>
+  </view>
+
+  <view class="outcome-card">
+    <text class="outcome-title">项目结果</text>
+    <view class="outcome-row">
+      <view wx:for="{{project.outcomes}}" wx:key="label">
+        <text class="outcome-value">{{item.value}}</text>
+        <text class="outcome-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="gallery-head">
+    <text>项目截图</text>
+    <text>3 张界面图</text>
+  </view>
+  <scroll-view scroll-x class="gallery-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="gallery-track">
+      <image src="/assets/stitch/gallery-analytics.jpg" mode="aspectFill" />
+      <image src="/assets/stitch/gallery-settings.jpg" mode="aspectFill" />
+      <image src="/assets/stitch/gallery-gantt.jpg" mode="aspectFill" />
+    </view>
+  </scroll-view>
+
+  <view class="detail-actions">
+    <view class="source-btn" bindtap="openSource">
+      <image src="/assets/stitch-ui/code-blue.png" mode="aspectFit" />
+      <text>项目源码</text>
+    </view>
+    <view wx:if="{{project.demoUrl}}" class="demo-btn" bindtap="openDemo">
+      <image src="/assets/stitch-ui/launch-white.png" mode="aspectFit" />
+      <text>在线演示</text>
+    </view>
+    <button class="detail-share-btn" open-type="share">
+      <text>分享项目</text>
+    </button>
+    <view class="comment-btn" bindtap="discussProject">
+      <text>沟通项目</text>
+    </view>
+  </view>
+  </block>
+
+  <view wx:else class="missing-project-state">
+    <text class="missing-project-title">项目不存在</text>
+    <text class="missing-project-copy">这个项目链接可能已经失效，请返回项目列表重新选择。</text>
+    <button class="missing-project-action" bindtap="backToWorks">返回项目列表</button>
+  </view>
+</view>

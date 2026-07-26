@@ -1,0 +1,148 @@
+.poster-page {
+  padding: 34rpx 28rpx calc(120rpx + env(safe-area-inset-bottom));
+}
+
+.poster-preview {
+  min-height: 980rpx;
+  background: #F7F7F7;
+}
+
+.poster-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.poster-state {
+  min-height: 980rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22rpx;
+  color: #606975;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.poster-retry,
+.poster-edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 70rpx;
+  padding: 0 28rpx;
+  border-radius: 999rpx;
+  color: #111111;
+  background: #EDEDED;
+  font-size: 24rpx;
+  font-weight: 900;
+}
+
+.poster-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+}
+
+.poster-actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 20rpx;
+}
+
+.poster-primary,
+.poster-ghost {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+  font-weight: 900;
+}
+
+.poster-primary {
+  color: #FFFFFF;
+  background: #111111;
+}
+
+.poster-ghost {
+  color: #111111;
+  background: #EDEDED;
+}
+
+.poster-canvas {
+  position: fixed;
+  left: -9999rpx;
+  top: -9999rpx;
+  width: 750px;
+  height: 1120px;
+}
+
+.poster-modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  padding: 32rpx;
+  background: rgba(17, 17, 17, 0.34);
+}
+
+.poster-modal {
+  width: 100%;
+  padding: 34rpx;
+  border-radius: 34rpx;
+  background: #FFFFFF;
+  box-shadow: 0 24rpx 64rpx rgba(17, 17, 17, 0.18);
+}
+
+.poster-modal-title {
+  display: block;
+  color: #111111;
+  font-size: 34rpx;
+  line-height: 1.25;
+  font-weight: 900;
+}
+
+.poster-modal-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: #606975;
+  font-size: 24rpx;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.poster-modal-actions {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 28rpx;
+}
+
+.poster-modal-primary,
+.poster-modal-ghost {
+  flex: 1;
+  height: 82rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.poster-modal-primary {
+  color: #FFFFFF;
+  background: #111111;
+}
+
+.poster-modal-ghost {
+  color: #111111;
+  background: #EDEDED;
+}

@@ -1,0 +1,34 @@
+<view class="pf-page poster-page">
+  <view class="poster-preview">
+    <image wx:if="{{posterImagePath}}" class="poster-image" src="{{posterImagePath}}" mode="widthFix" />
+    <view wx:elif="{{isPosterGenerating}}" class="poster-state">
+      <text>正在生成海报</text>
+    </view>
+    <view wx:else class="poster-state">
+      <text>海报生成失败</text>
+      <view class="poster-retry" bindtap="retryPoster">重新生成</view>
+    </view>
+  </view>
+
+  <view class="poster-edit-actions">
+    <view class="poster-edit-button" bindtap="chooseAvatar">更换头像</view>
+  </view>
+
+  <view class="poster-actions">
+    <view class="poster-primary" bindtap="copyContact">复制联系信息</view>
+    <view class="poster-ghost" bindtap="savePoster">保存海报</view>
+  </view>
+
+  <canvas class="poster-canvas" canvas-id="posterCanvas"></canvas>
+
+  <view wx:if="{{showPosterActions}}" class="poster-modal-mask" bindtap="closePosterActions">
+    <view class="poster-modal" catchtap="noop">
+      <text class="poster-modal-title">分享这份简历</text>
+      <text class="poster-modal-desc">可以保存成图片，也可直接转发给联系人。</text>
+      <view class="poster-modal-actions">
+        <view class="poster-modal-primary" bindtap="savePosterToAlbum">保存到相册</view>
+        <button class="poster-modal-ghost" open-type="share">转发给联系人</button>
+      </view>
+    </view>
+  </view>
+</view>
