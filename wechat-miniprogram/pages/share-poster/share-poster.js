@@ -209,14 +209,6 @@ Page({
   async drawPoster() {
     const ctx = wx.createCanvasContext("posterCanvas", this);
     const avatarPath = await getImagePath(this.data.avatarUrl, "头像").catch(() => "");
-    let qrPath;
-
-    try {
-      qrPath = await getImagePath(CONTACT_QR_IMAGE, "二维码");
-    } catch (error) {
-      console.error("二维码资源加载失败", error);
-      throw new Error("二维码加载失败");
-    }
 
     ctx.setFillStyle("#F7F7F7");
     ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT);
@@ -305,7 +297,7 @@ Page({
     ctx.save();
     roundRect(ctx, 90, 904, 160, 160, 28);
     ctx.clip();
-    ctx.drawImage(qrPath, 90, 904, 160, 160);
+    ctx.drawImage(CONTACT_QR_IMAGE, 90, 904, 160, 160);
     ctx.restore();
 
     ctx.setFillStyle("#111111");

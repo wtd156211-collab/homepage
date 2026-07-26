@@ -13,6 +13,7 @@ function assert(condition, message) {
 const search = require(path.join(root, "wechat-miniprogram/utils/search.js"));
 const analytics = require(path.join(root, "wechat-miniprogram/utils/analytics.js"));
 const projectData = require(path.join(root, "wechat-miniprogram/data/projects.js"));
+const { CONTACT_QR_IMAGE } = require(path.join(root, "wechat-miniprogram/config/profile.js"));
 
 const trackedEvents = [];
 const analyticsStorage = new Map();
@@ -164,8 +165,10 @@ assert(sharePosterJs.includes("posterImagePath"), "share poster should preview t
 assert(sharePosterJs.includes("refreshPoster"), "share poster should regenerate the preview after profile changes");
 assert(sharePosterJs.includes("ensurePhotoAlbumPermission"), "share poster should check album permission before saving");
 assert(sharePosterJs.includes("wx.openSetting"), "share poster should offer settings after album permission denial");
-assert(sharePosterJs.includes('throw new Error("二维码加载失败")'), "share poster should fail instead of exporting a poster without a QR code");
 assert(!sharePosterJs.includes('getImagePath("/assets/stitch/contact-qr.jpg").catch(() => "")'), "share poster should not silently discard QR loading errors");
+assert(sharePosterJs.includes("ctx.drawImage(CONTACT_QR_IMAGE, 90, 904, 160, 160)"), "share poster should draw the packaged QR image directly on canvas");
+assert(!sharePosterJs.includes('getImagePath(CONTACT_QR_IMAGE, "二维码")'), "share poster should not convert the packaged QR image through getImageInfo");
+assert(fs.existsSync(path.join(root, "wechat-miniprogram", CONTACT_QR_IMAGE)), "share poster QR image should exist in the code package");
 
 const sharePosterWxml = fs.readFileSync(path.join(root, "wechat-miniprogram/pages/share-poster/share-poster.wxml"), "utf8");
 assert(sharePosterWxml.includes('src="{{posterImagePath}}"'), "share poster should display the generated image as its preview");
